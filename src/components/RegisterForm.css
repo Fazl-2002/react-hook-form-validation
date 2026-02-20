@@ -1,0 +1,703 @@
+/* ===== فونت‌های بادکنکی و ناز ===== */
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Quicksand:wght@300;400;600;700&family=Patrick+Hand&family=Gochi+Hand&display=swap');
+
+/* ===== متغیرهای رنگی بهاری ===== */
+:root {
+  --blossom-pink: #ffb7c5;
+  --blossom-light-pink: #ffe4e9;
+  --cherry-blossom: #fda7b0;
+  --sakura-petal: #ffd1dc;
+  --spring-green: #c5e0b4;
+  --fresh-green: #b0d9a6;
+  --morning-mist: #e1f0f0;
+  --sky-blue: #b5e2f0;
+  --lavender: #e2d1ff;
+  --sunset-peach: #ffd7b5;
+  --warm-cream: #fff3e0;
+  --soft-white: #fff9f5;
+  --glass-white: rgba(255, 255, 255, 0.3);
+  --glass-white-medium: rgba(255, 255, 255, 0.4);
+  --glass-white-high: rgba(255, 255, 255, 0.6);
+  --shadow-soft: 0 10px 30px rgba(255, 183, 197, 0.2);
+  --shadow-glow: 0 0 20px rgba(253, 167, 176, 0.5);
+}
+
+/* ===== استایل پایه ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Quicksand', 'Comic Neue', sans-serif;
+  background: linear-gradient(135deg, var(--blossom-light-pink), var(--morning-mist), var(--lavender));
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  animation: gradientShift 15s ease infinite;
+  background-size: 300% 300%;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== کانتینر اصلی ===== */
+.spring-container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== توپ‌های شناور گلس ===== */
+.floating-balls {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ball {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--glass-white);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 2px solid var(--glass-white-medium);
+  box-shadow: 0 8px 32px 0 rgba(255, 255, 255, 0.3);
+  animation: float 15s infinite ease-in-out;
+}
+
+.ball-1 {
+  width: 150px;
+  height: 150px;
+  top: 10%;
+  left: 5%;
+  background: radial-gradient(circle at 30% 30%, var(--blossom-pink), transparent);
+  animation-delay: 0s;
+}
+
+.ball-2 {
+  width: 200px;
+  height: 200px;
+  top: 60%;
+  right: 5%;
+  background: radial-gradient(circle at 70% 70%, var(--sky-blue), transparent);
+  animation-delay: -3s;
+}
+
+.ball-3 {
+  width: 120px;
+  height: 120px;
+  bottom: 20%;
+  left: 15%;
+  background: radial-gradient(circle at 40% 40%, var(--lavender), transparent);
+  animation-delay: -6s;
+}
+
+.ball-4 {
+  width: 180px;
+  height: 180px;
+  top: 30%;
+  right: 20%;
+  background: radial-gradient(circle at 60% 60%, var(--spring-green), transparent);
+  animation-delay: -9s;
+}
+
+.ball-5 {
+  width: 100px;
+  height: 100px;
+  bottom: 40%;
+  left: 30%;
+  background: radial-gradient(circle at 50% 50%, var(--sunset-peach), transparent);
+  animation-delay: -12s;
+}
+
+.ball-6 {
+  width: 250px;
+  height: 250px;
+  top: 70%;
+  left: 50%;
+  background: radial-gradient(circle at 20% 80%, var(--cherry-blossom), transparent);
+  animation-delay: -15s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(30px, -20px) scale(1.1);
+  }
+  50% {
+    transform: translate(15px, 30px) scale(0.95);
+  }
+  75% {
+    transform: translate(-25px, 15px) scale(1.05);
+  }
+}
+
+/* ===== هدر زیبا ===== */
+.spring-header {
+  position: relative;
+  z-index: 10;
+  padding: 20px 40px;
+  background: var(--glass-white);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--glass-white-medium);
+  box-shadow: var(--shadow-soft);
+  animation: headerGlow 4s infinite alternate;
+}
+
+@keyframes headerGlow {
+  0% { box-shadow: 0 4px 20px rgba(255, 183, 197, 0.3); }
+  100% { box-shadow: 0 4px 30px rgba(181, 226, 240, 0.5); }
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  font-size: 2.5rem;
+  animation: spin 10s linear infinite;
+  filter: drop-shadow(0 0 10px var(--blossom-pink));
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.logo-container h1 {
+  font-family: 'Gochi Hand', 'Comic Neue', cursive;
+  font-size: 2rem;
+  background: linear-gradient(135deg, #ff8a9c, #b5e2f0, #e2d1ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.header-nav {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-link {
+  font-family: 'Patrick Hand', 'Comic Neue', cursive;
+  font-size: 1.2rem;
+  color: #5a4e4e;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 30px;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--glass-white-high), transparent);
+  transition: left 0.6s;
+}
+
+.nav-link:hover::before {
+  left: 100%;
+}
+
+.nav-link:hover {
+  transform: translateY(-3px);
+  text-shadow: 0 0 15px var(--blossom-pink);
+}
+
+.nav-link.active {
+  background: var(--glass-white-medium);
+  border: 2px solid var(--blossom-pink);
+  box-shadow: 0 0 20px rgba(253, 167, 176, 0.5);
+}
+
+/* ===== فرم اصلی ===== */
+.form-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 5;
+}
+
+.form-card {
+  max-width: 500px;
+  width: 100%;
+  background: var(--glass-white);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 3px solid var(--glass-white-medium);
+  border-radius: 40px;
+  padding: 40px;
+  box-shadow: var(--shadow-soft), 0 0 40px rgba(255, 255, 255, 0.3);
+  animation: cardGlow 3s infinite alternate;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes cardGlow {
+  0% { 
+    border-color: var(--blossom-pink);
+    box-shadow: 0 0 30px rgba(255, 183, 197, 0.3);
+  }
+  33% { 
+    border-color: var(--sky-blue);
+    box-shadow: 0 0 30px rgba(181, 226, 240, 0.3);
+  }
+  66% { 
+    border-color: var(--lavender);
+    box-shadow: 0 0 30px rgba(226, 209, 255, 0.3);
+  }
+  100% { 
+    border-color: var(--spring-green);
+    box-shadow: 0 0 30px rgba(197, 224, 180, 0.3);
+  }
+}
+
+.form-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, var(--glass-white), transparent 70%);
+  animation: rotate 20s linear infinite;
+  opacity: 0.3;
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.card-header h2 {
+  font-family: 'Gochi Hand', 'Comic Neue', cursive;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #ff8a9c, #b5e2f0, #e2d1ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-header p {
+  font-size: 1.1rem;
+  color: #5a4e4e;
+}
+
+/* ===== استایل اینپوت‌ها ===== */
+.input-group {
+  margin-bottom: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+.input-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #5a4e4e;
+  font-size: 1rem;
+}
+
+.label-icon {
+  font-size: 1.2rem;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 15px 20px;
+  font-size: 1rem;
+  background: var(--glass-white-high);
+  border: 2px solid var(--glass-white-medium);
+  border-radius: 30px;
+  outline: none;
+  transition: all 0.4s;
+  color: #4a3f3f;
+  font-family: 'Quicksand', sans-serif;
+  padding-right: 45px;
+}
+
+.input-wrapper input:focus {
+  border-color: var(--blossom-pink);
+  box-shadow: 0 0 0 5px rgba(255, 183, 197, 0.2);
+  transform: scale(1.02);
+}
+
+.input-wrapper input.error {
+  border-color: #ff6b8b;
+  background: rgba(255, 107, 139, 0.1);
+}
+
+.input-emoji {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  animation: sparkle 2s infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.7; transform: translateY(-50%) scale(1); }
+  50% { opacity: 1; transform: translateY(-50%) scale(1.2); }
+}
+
+/* ===== پیام‌های خطا ===== */
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  color: #ff6b8b;
+  font-size: 0.9rem;
+  animation: slideDown 0.3s ease;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 8px 15px;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.error-icon {
+  font-size: 1rem;
+}
+
+/* ===== چک‌باکس ===== */
+.terms-group {
+  margin: 30px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.terms-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #5a4e4e;
+  position: relative;
+}
+
+.terms-label input[type="checkbox"] {
+  display: none;
+}
+
+.checkbox-custom {
+  width: 24px;
+  height: 24px;
+  background: var(--glass-white-high);
+  border: 2px solid var(--blossom-pink);
+  border-radius: 8px;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.terms-label input[type="checkbox"]:checked + .checkbox-custom {
+  background: var(--blossom-pink);
+  border-color: var(--blossom-pink);
+}
+
+.terms-label input[type="checkbox"]:checked + .checkbox-custom::after {
+  content: '🌸';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+  color: white;
+}
+
+.terms-text {
+  flex: 1;
+}
+
+.terms-text a {
+  color: var(--blossom-pink);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.terms-text a:hover {
+  text-shadow: 0 0 10px var(--blossom-pink);
+  text-decoration: underline;
+}
+
+.terms-error {
+  margin-top: 10px;
+}
+
+/* ===== دکمه ثبت‌نام ===== */
+.submit-button {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, var(--blossom-pink), var(--sky-blue), var(--lavender));
+  border: none;
+  border-radius: 50px;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.5s;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 2px solid var(--glass-white-high);
+  animation: buttonGlow 3s infinite alternate;
+}
+
+@keyframes buttonGlow {
+  0% { box-shadow: 0 0 20px rgba(255, 183, 197, 0.5); }
+  100% { box-shadow: 0 0 40px rgba(181, 226, 240, 0.7); }
+}
+
+.submit-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--glass-white-high), transparent);
+  transition: left 0.6s;
+}
+
+.submit-button:hover::before {
+  left: 100%;
+}
+
+.submit-button:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(255, 183, 197, 0.5);
+}
+
+.submit-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.button-icon {
+  transition: transform 0.3s;
+}
+
+.submit-button:hover .button-icon {
+  transform: translateX(5px);
+}
+
+/* ===== لینک ورود ===== */
+.login-link {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 0.95rem;
+  color: #5a4e4e;
+  position: relative;
+  z-index: 1;
+}
+
+.login-link a {
+  color: var(--blossom-pink);
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 5px;
+  transition: all 0.3s;
+}
+
+.login-link a:hover {
+  text-shadow: 0 0 10px var(--blossom-pink);
+  text-decoration: underline;
+}
+
+/* ===== فوتر ===== */
+.spring-footer {
+  position: relative;
+  z-index: 10;
+  background: var(--glass-white);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 2px solid var(--glass-white-medium);
+  padding: 40px 20px 20px;
+  margin-top: auto;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  padding: 0 20px;
+}
+
+.footer-section h3 {
+  font-family: 'Gochi Hand', 'Comic Neue', cursive;
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  background: linear-gradient(135deg, #ff8a9c, #b5e2f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.footer-section h4 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  color: #5a4e4e;
+}
+
+.footer-section p {
+  color: #6b5e5e;
+  line-height: 1.6;
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+  color: #6b5e5e;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.footer-section ul li a:hover {
+  color: var(--blossom-pink);
+  transform: translateX(5px);
+  display: inline-block;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--glass-white-high);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.2rem;
+  color: #5a4e4e;
+  transition: all 0.4s;
+  border: 2px solid var(--glass-white-medium);
+}
+
+.social-icon:hover {
+  transform: translateY(-5px) rotate(360deg);
+  background: var(--blossom-pink);
+  color: white;
+  border-color: var(--blossom-pink);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 2px solid var(--glass-white-medium);
+  color: #6b5e5e;
+  font-size: 0.9rem;
+}
+
+.footer-bottom p {
+  animation: footerPulse 3s infinite;
+}
+
+@keyframes footerPulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+/* ===== responsive ===== */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .form-card {
+    padding: 30px 20px;
+  }
+  
+  .card-header h2 {
+    font-size: 2rem;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .social-icons {
+    justify-content: center;
+  }
+}
